@@ -89,11 +89,13 @@ The robot side runs micro-ROS on an ESP32, which connects over WiFi to a micro-R
 | 4 | Launch file to start the whole system | [Week 4](docs/weeks/week-04.md) |
 | 5 | ESP32 with micro-ROS over WiFi | [Week 5](docs/weeks/week-05.md) |
 | 6 | ESP32 message layer with dummy sensor data | [Week 6](docs/weeks/week-06.md) |
+| 7 | ROS parameters and robot ID filter | [Week 7](docs/weeks/week-07.md) |
+| 8 | Camera calibration, pose filter and precision analysis | [Week 8](docs/weeks/week-08.md) |
 
 ## Known limitations and next steps
 
-- **Camera intrinsics are placeholders**, so absolute values are approximate. Next: calibrate the real camera.
-- The reference pose comes from a single detection. Next: filter it over several frames to reduce noise.
+- The camera is calibrated (see [Week 8](docs/weeks/week-08.md)). Next: measure the absolute accuracy and recalibrate with the final ceiling camera.
+- Robot poses are smoothed with an exponential filter (`alpha` parameter in `config/params.yaml`).
 - A single camera cannot see robots that are occluded. Possible extension: multiple overhead cameras.
 - Next: connect the real robot sensors to the ESP32 firmware and drive the motors from `cmd_vel`.
 - Final goal: deploy the system on a Raspberry Pi with the camera.
